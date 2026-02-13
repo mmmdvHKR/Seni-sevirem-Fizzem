@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fizzə ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(45deg,#ff758c,#ff7eb3);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+overflow:hidden;
+color:white;
+animation:bg 6s infinite alternate;
+}
+
+@keyframes bg{
+from{background:linear-gradient(45deg,#ff758c,#ff7eb3);}
+to{background:linear-gradient(45deg,#ff5f6d,#ffc371);}
+}
+
+.hidden{display:none;}
+
+input{
+padding:12px;
+border:none;
+border-radius:20px;
+margin:10px;
+text-align:center;
+}
+
+button{
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4d6d;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+button:hover{transform:scale(1.1);}
+
+h1{font-size:3rem;margin-bottom:10px;}
+
+.name{
+font-family:'Dancing Script',cursive;
+font-size:2.7rem;
+margin-bottom:10px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px white;}
+to{text-shadow:0 0 25px white;}
+}
+
+.text{
+font-family:'Dancing Script',cursive;
+font-size:1.6rem;
+max-width:600px;
+margin:10px 0;
+}
+
+.counter{
+margin:15px 0;
+font-size:1.2rem;
+}
+
+img{
+width:230px;
+border-radius:20px;
+margin:15px 0;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+#fireworks{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:floatUp 4s linear forwards;
+}
+
+@keyframes floatUp{
+from{transform:translateY(0);opacity:1;}
+to{transform:translateY(-700px);opacity:0;}
+}
+
+footer{
+position:absolute;
+bottom:20px;
+font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div id="login">
+<h2>Fizzə üçün hazırlanmış gizli sayt 💖</h2>
+<input type="password" id="pass" placeholder="Şifrəni yaz">
+<br>
+<button onclick="checkPassword()">Daxil ol ❤️</button>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="hidden">
+
+<h1>Sevgililər Günün Mübarək ❤️</h1>
+
+<div class="name">Fizzə 💖</div>
+
+<div class="text">
+Sən mənim ən böyük sevgim,  
+ən şirin gülüşüm və həyatımın ən mənalı hissəsisən...
+</div>
+
+<div class="text">
+Sən gülümsəyəndə dünya daha gözəl olur.  
+Sən olmasaydın həyatım bu qədər mənalı olmazdı.
+</div>
+
+<div class="counter">
+Biz birlikdə <span id="days"></span> gündür ❤️
+</div>
+
+<img src="images/love.jpg" alt="Fizzə">
+
+<button onclick="startLove()">Fizzə üçün sürpriz 🎆</button>
+
+<div class="text" id="finalMessage" style="display:none;">
+Fizzə ❤️  
+Mən səni hər şeydən çox sevirəm.  
+Harada olsam da, nə qədər yorğun olsam da, səni düşünəndə içim sakitləşir. Sən mənim ən gözəl təsadüfümsən.
+</div>
+
+<footer>
+Bu sayt Fizzə üçün sevgi ilə hazırlanıb ❤️
+</footer>
+
+<audio id="music" src="music.mp3"></audio>
+<canvas id="fireworks"></canvas>
+
+</div>
+
+<script>
+
+/* PASSWORD */
+function checkPassword(){
+const password="0614";  // dəyişə bilərsən
+const input=document.getElementById("pass").value;
+
+if(input===password){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("main").classList.remove("hidden");
+calculateDays();
+}else{
+alert("Şifrə səhvdir ❤️");
+}
+}
+
+/* DAYS COUNTER */
+function calculateDays(){
+const startDate=new Date("2025-06-14"); // tarixini dəyiş
+const today=new Date();
+const diff=today-startDate;
+const days=Math.floor(diff/(1000*60*60*24));
+document.getElementById("days").innerText=days;
+}
+
+/* LOVE EFFECT */
+function startLove(){
+document.getElementById("music").play();
+document.getElementById("finalMessage").style.display="block";
+
+for(let i=0;i<30;i++){createHeart();}
+launchFireworks();
+}
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+20)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},4000);
+}
+
+/* FIREWORKS */
+function launchFireworks(){
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+for(let i=0;i<100;i++){
+setTimeout(()=>{
+const x=Math.random()*canvas.width;
+const y=Math.random()*canvas.height/2;
+for(let j=0;j<30;j++){
+ctx.beginPath();
+ctx.arc(x,y,Math.random()*3,0,2*Math.PI);
+ctx.fillStyle="white";
+ctx.fill();
+}
+},i*50);
+}
+}
+
+</script>
+
+</body>
+</html>
